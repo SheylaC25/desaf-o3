@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 32 - Carbono-14</title>
+  <style>
+    /* Colores para fondo oscuro */
+    :root {
+      --primary-color: #4fa3f7;   /* azul claro */
+      --secondary-color: #1c1c1c; /* fondo negro */
+      --card-color: #2c2c2c;      /* tarjeta gris oscuro */
+      --text-color: #e0e0e0;      /* texto claro */
+      --button-hover: #3a6ea5;    /* hover azul */
+      --menu-btn: #888;           /* botón menú gris */
+      --menu-btn-hover: #555;     /* hover botón menú */
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--secondary-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: var(--card-color);
+      padding: 35px 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+    }
+
+    p {
+      font-size: 14px;
+      color: var(--text-color);
+      margin: 8px 0;
+    }
+
+    input {
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #555;
+      border-radius: 8px;
+      width: 85%;
+      font-size: 14px;
+      background: #1c1c1c;
+      color: var(--text-color);
+      transition: border 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 5px rgba(79,163,247,0.5);
+    }
+
+    button {
+      margin: 12px 6px;
+      padding: 10px 20px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: var(--button-hover);
+      transform: scale(1.05);
+    }
+
+    #resultado {
+      margin-top: 20px;
+      font-weight: bold;
+      color: var(--text-color);
+      font-size: 16px;
+    }
+
+    .menu-btn {
+      background: var(--menu-btn);
+    }
+
+    .menu-btn:hover {
+      background: var(--menu-btn-hover);
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Ejercicio 32 - Carbono-14</h1>
+
+  <p>Porcentaje de C14 restante (ej. 0.7745):</p>
+  <input id="fRatio" type="number" step="0.0001" value="0.7745"><br>
+
+  <p>Error en la medida (ej. 0.001 = 0.1%):</p>
+  <input id="deltaRatio" type="number" step="0.0001" value="0.001"><br>
+
+  <button onclick="calcularC14()">Calcular Edad</button>
+  <button class="menu-btn" onclick="volverMenu()">Volver al Menú</button>
+
+  <div id="resultado"></div>
+</div>
+
+<script>
+  function calcularC14() {
+    let halfLife = 5730; // vida media en años
+    let fRatio = parseFloat(document.getElementById("fRatio").value);
+    let deltaRatio = parseFloat(document.getElementById("deltaRatio").value);
+
+    // Constante de decaimiento
+    let k = Math.log(0.5) / halfLife;
+
+    // Edad estimada
+    let t = Math.log(fRatio) / k;
+
+    // Propagación de error
+    let dt = (1 / (Math.abs(k) * fRatio)) * deltaRatio;
+
+    document.getElementById("resultado").innerHTML =
+      "Edad estimada: " + Math.round(t) + " años<br>" +
+      "Error aproximado: ±" + Math.round(dt) + " años";
+  }
+
+  function volverMenu() {
+    // Redirige al menú principal
+    window.location.href = "index.html";
+  }
+</script>
+
+</body>
+</html>
